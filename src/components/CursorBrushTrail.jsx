@@ -42,8 +42,12 @@ export default function CursorBrushTrail() {
     const selector = '.hero-content h1, .home-project-visual, .project-image-wrap'
     let target = null, tx = 0, ty = 0, cx = 0, cy = 0, radius = 0
     let liquidFrame = 0, last = 0, angle = 0, stretch = 0
+    let touchId = null, touchStart = 0, releaseAt = 0, touchMode = false
     const clearLiquid = () => {
       target = null
+      touchId = null
+      touchMode = false
+      releaseAt = 0
       radius = 0
       reveal.style.visibility = 'hidden'
       if (liquidFrame) cancelAnimationFrame(liquidFrame)
@@ -51,7 +55,7 @@ export default function CursorBrushTrail() {
     }
     const paintLiquid = (now) => {
       liquidFrame = 0
-      if (!active || !target?.isConnected) { clearLiquid(); return }
+      if (reducedMotion.matches || (!touchMode && !active) || !target?.isConnected) { clearLiquid(); return }
       const bounds = target.getBoundingClientRect()
       const inside = tx >= bounds.left && tx <= bounds.right && ty >= bounds.top && ty <= bounds.bottom
       const dx = tx - cx, dy = ty - cy
@@ -60,12 +64,13 @@ export default function CursorBrushTrail() {
       const speed = Math.hypot(dx, dy)
       if (speed > 1) angle = Math.atan2(dy, dx)
       stretch += (Math.min(37, speed * .45) - stretch) * .2
-      const desired = inside && now - last < 650 ? 68 : 0
+      const desired = inside ? (touchMode ? (touchId !== null ? 36 + Math.min(18, (now - touchStart) / 45) : now < releaseAt ? 48 : 0) : now - last < 650 ? 68 : 0) : 0
       radius += (desired - radius) * .17
       if (!desired && radius < .5) { clearLiquid(); return }
       const vertices = []
-      for (let i = 0; i < 64; i++) {
-        const a = i * Math.PI / 32
+      const count = touchMode ? 32 : 64
+      for (let i = 0; i < count; i++) {
+        const a = i * Math.PI * 2 / count
         const wobble = 1 + .065 * Math.sin(a * 3 + now * .005)
         const u = Math.cos(a) * (radius + stretch * radius / 68) * wobble
         const v = Math.sin(a) * radius * (1 - stretch / 150) * wobble
@@ -78,6 +83,7 @@ export default function CursorBrushTrail() {
       liquidFrame = requestAnimationFrame(paintLiquid)
     }
     const moveLiquid = (event) => {
+      if (touchMode) clearLiquid()
       const next = event.target instanceof Element ? event.target.closest(selector) : null
       if (!next || event.buttons) { clearLiquid(); return }
       tx = event.clientX
@@ -86,6 +92,37 @@ export default function CursorBrushTrail() {
       target = next
       last = performance.now()
       if (!liquidFrame) liquidFrame = requestAnimationFrame(paintLiquid)
+    }
+
+    // Touch is decorative only: never capture pointers or cancel native gestures.
+    const onTouchDown = (event) => {
+      if (event.pointerType !== 'touch' || reducedMotion.matches) return
+      if (!event.isPrimary) { clearLiquid(); return }
+      const next = event.target instanceof Element ? event.target.closest(selector) : null
+      clearLiquid()
+      if (!next) return
+      target = next
+      touchMode = true
+      touchId = event.pointerId
+      touchStart = performance.now()
+      tx = cx = event.clientX
+      ty = cy = event.clientY
+      stretch = 0
+      radius = 8
+      liquidFrame = requestAnimationFrame(paintLiquid)
+    }
+    const onTouchMove = (event) => {
+      if (event.pointerType !== 'touch' || event.pointerId !== touchId) return
+      tx = event.clientX
+      ty = event.clientY
+    }
+    const onTouchUp = (event) => {
+      if (event.pointerType !== 'touch' || event.pointerId !== touchId) return
+      touchId = null
+      releaseAt = performance.now() + 110
+    }
+    const onTouchCancel = (event) => {
+      if (event.pointerType === 'touch' && event.pointerId === touchId) clearLiquid()
     }
 
     const resize = () => {
@@ -211,6 +248,10 @@ export default function CursorBrushTrail() {
     window.addEventListener('resize', resize, { passive: true })
     document.addEventListener('pointermove', onMove, { capture: true, passive: true })
     document.addEventListener('pointerdown', onClick, { capture: true, passive: true })
+    document.addEventListener('pointerdown', onTouchDown, { capture: true, passive: true })
+    document.addEventListener('pointermove', onTouchMove, { capture: true, passive: true })
+    document.addEventListener('pointerup', onTouchUp, { capture: true, passive: true })
+    document.addEventListener('pointercancel', onTouchCancel, { capture: true, passive: true })
     document.addEventListener('pointerleave', clearLiquid)
     window.addEventListener('scroll', clearLiquid, { passive: true, capture: true })
     window.addEventListener('blur', stop)
@@ -223,6 +264,10 @@ export default function CursorBrushTrail() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('pointermove', onMove, true)
       document.removeEventListener('pointerdown', onClick, true)
+      document.removeEventListener('pointerdown', onTouchDown, true)
+      document.removeEventListener('pointermove', onTouchMove, true)
+      document.removeEventListener('pointerup', onTouchUp, true)
+      document.removeEventListener('pointercancel', onTouchCancel, true)
       document.removeEventListener('pointerleave', clearLiquid)
       window.removeEventListener('scroll', clearLiquid, true)
       reveal.remove()
