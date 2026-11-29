@@ -27,6 +27,7 @@ export default function CursorBrushTrail() {
     let frame = 0
     let previous = null
     let active = false
+    let touchEnabled = false
     let pixelRatio = 1
 
 
@@ -35,7 +36,7 @@ export default function CursorBrushTrail() {
     reveal.setAttribute('aria-hidden', 'true')
     Object.assign(reveal.style, {
       position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '40',
-      background: 'rgba(184, 205, 132, .32)', mixBlendMode: 'difference',
+      background: 'rgba(184, 205, 132, .65)', mixBlendMode: 'difference',
       clipPath: 'circle(0px at 0px 0px)', visibility: 'hidden',
     })
     document.body.appendChild(reveal)
@@ -122,7 +123,7 @@ export default function CursorBrushTrail() {
       releaseAt = performance.now() + 110
     }
     const onTouchCancel = (event) => {
-      if (event.pointerType === 'touch' && event.pointerId === touchId) clearLiquid()
+      if (event.pointerType === 'touch') { if (event.pointerId === touchId) clearLiquid(); previous = null }
     }
 
     const resize = () => {
@@ -192,8 +193,9 @@ export default function CursorBrushTrail() {
     }
 
     const onMove = (event) => {
-      if (!active || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return
-      moveLiquid(event)
+      const touch = event.pointerType === 'touch'
+      if (touch ? (!touchEnabled || !event.isPrimary || !event.buttons) : (!active || (event.pointerType !== 'mouse' && event.pointerType !== 'pen'))) return
+      if (!touch) moveLiquid(event)
       const x = event.clientX
       const y = event.clientY
       const time = performance.now()
@@ -227,8 +229,10 @@ export default function CursorBrushTrail() {
     }
 
     const onClick = (event) => {
-      if (!active || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return
+      const touch = event.pointerType === 'touch'
+      if (touch ? (!touchEnabled || !event.isPrimary) : (!active || (event.pointerType !== 'mouse' && event.pointerType !== 'pen'))) return
       if (event.button !== 0) return
+      if (touch) { points = [{ x: event.clientX, y: event.clientY, time: performance.now() }]; previous = points[0] }
       bubbles.push({ x: event.clientX, y: event.clientY, time: performance.now() })
       if (bubbles.length > maxBubbles) bubbles.splice(0, bubbles.length - maxBubbles)
       if (!frame) frame = window.requestAnimationFrame(render)
@@ -236,8 +240,9 @@ export default function CursorBrushTrail() {
 
     const updatePreference = () => {
       active = finePointer.matches && !reducedMotion.matches
-      canvas.hidden = !active
-      if (!active) stop()
+      touchEnabled = !reducedMotion.matches && navigator.maxTouchPoints > 0
+      canvas.hidden = !active && !touchEnabled
+      if (!active && !touchEnabled) stop()
       else resize()
     }
 
