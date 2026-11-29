@@ -29,7 +29,67 @@ export default function CursorBrushTrail() {
     let active = false
     let pixelRatio = 1
 
+
+    // A local, organic reveal layer; no duplicate DOM content or hit targets.
+    const reveal = document.createElement('div')
+    reveal.setAttribute('aria-hidden', 'true')
+    Object.assign(reveal.style, {
+      position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '40',
+      background: 'rgba(184, 205, 132, .32)', mixBlendMode: 'difference',
+      clipPath: 'circle(0px at 0px 0px)', visibility: 'hidden',
+    })
+    document.body.appendChild(reveal)
+    const selector = '.hero-content h1, .home-project-visual, .project-image-wrap'
+    let target = null, tx = 0, ty = 0, cx = 0, cy = 0, radius = 0
+    let liquidFrame = 0, last = 0, angle = 0, stretch = 0
+    const clearLiquid = () => {
+      target = null
+      radius = 0
+      reveal.style.visibility = 'hidden'
+      if (liquidFrame) cancelAnimationFrame(liquidFrame)
+      liquidFrame = 0
+    }
+    const paintLiquid = (now) => {
+      liquidFrame = 0
+      if (!active || !target?.isConnected) { clearLiquid(); return }
+      const bounds = target.getBoundingClientRect()
+      const inside = tx >= bounds.left && tx <= bounds.right && ty >= bounds.top && ty <= bounds.bottom
+      const dx = tx - cx, dy = ty - cy
+      cx += dx * .23
+      cy += dy * .23
+      const speed = Math.hypot(dx, dy)
+      if (speed > 1) angle = Math.atan2(dy, dx)
+      stretch += (Math.min(37, speed * .45) - stretch) * .2
+      const desired = inside && now - last < 650 ? 68 : 0
+      radius += (desired - radius) * .17
+      if (!desired && radius < .5) { clearLiquid(); return }
+      const vertices = []
+      for (let i = 0; i < 64; i++) {
+        const a = i * Math.PI / 32
+        const wobble = 1 + .065 * Math.sin(a * 3 + now * .005)
+        const u = Math.cos(a) * (radius + stretch * radius / 68) * wobble
+        const v = Math.sin(a) * radius * (1 - stretch / 150) * wobble
+        const x = Math.max(bounds.left, Math.min(bounds.right, cx + u * Math.cos(angle) - v * Math.sin(angle)))
+        const y = Math.max(bounds.top, Math.min(bounds.bottom, cy + u * Math.sin(angle) + v * Math.cos(angle)))
+        vertices.push(x.toFixed(1) + 'px ' + y.toFixed(1) + 'px')
+      }
+      reveal.style.clipPath = 'polygon(' + vertices.join(',') + ')'
+      reveal.style.visibility = 'visible'
+      liquidFrame = requestAnimationFrame(paintLiquid)
+    }
+    const moveLiquid = (event) => {
+      const next = event.target instanceof Element ? event.target.closest(selector) : null
+      if (!next || event.buttons) { clearLiquid(); return }
+      tx = event.clientX
+      ty = event.clientY
+      if (next !== target) { cx = tx; cy = ty; radius = 0; stretch = 0 }
+      target = next
+      last = performance.now()
+      if (!liquidFrame) liquidFrame = requestAnimationFrame(paintLiquid)
+    }
+
     const resize = () => {
+      clearLiquid()
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(window.innerWidth * pixelRatio)
       canvas.height = Math.round(window.innerHeight * pixelRatio)
@@ -41,6 +101,7 @@ export default function CursorBrushTrail() {
     }
 
     const stop = () => {
+      clearLiquid()
       points = []
       bubbles = []
       previous = null
@@ -95,6 +156,7 @@ export default function CursorBrushTrail() {
 
     const onMove = (event) => {
       if (!active || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return
+      moveLiquid(event)
       const x = event.clientX
       const y = event.clientY
       const time = performance.now()
@@ -149,6 +211,8 @@ export default function CursorBrushTrail() {
     window.addEventListener('resize', resize, { passive: true })
     document.addEventListener('pointermove', onMove, { capture: true, passive: true })
     document.addEventListener('pointerdown', onClick, { capture: true, passive: true })
+    document.addEventListener('pointerleave', clearLiquid)
+    window.addEventListener('scroll', clearLiquid, { passive: true, capture: true })
     window.addEventListener('blur', stop)
     document.addEventListener('visibilitychange', onVisibility)
     finePointer.addEventListener('change', updatePreference)
@@ -159,6 +223,9 @@ export default function CursorBrushTrail() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('pointermove', onMove, true)
       document.removeEventListener('pointerdown', onClick, true)
+      document.removeEventListener('pointerleave', clearLiquid)
+      window.removeEventListener('scroll', clearLiquid, true)
+      reveal.remove()
       window.removeEventListener('blur', stop)
       document.removeEventListener('visibilitychange', onVisibility)
       finePointer.removeEventListener('change', updatePreference)
