@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * A short, fading olive brush stroke following mouse/pen movement.
+ * A short, fading neutral graphite brush stroke following mouse/pen movement.
  * The transparent canvas never intercepts clicks, dragging, or hover,
  * including the interactive Formula 1 model.
  */
@@ -36,11 +36,27 @@ export default function CursorBrushTrail() {
     reveal.setAttribute('aria-hidden', 'true')
     Object.assign(reveal.style, {
       position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '40',
-      background: 'rgba(184, 205, 132, .65)', mixBlendMode: 'difference',
+      background: 'rgba(120, 116, 110, .13)', mixBlendMode: 'normal',
       clipPath: 'circle(0px at 0px 0px)', visibility: 'hidden',
     })
     document.body.appendChild(reveal)
-    const selector = '.hero-content h1, .home-project-visual, .project-image-wrap'
+    const selector = '.home-project-visual, .project-image-wrap, .home-wip-thumb'
+    const alternateImages = new Map()
+    const alternateLayer = document.createElement('div')
+    Object.assign(alternateLayer.style, { position: 'absolute', backgroundSize: 'cover', backgroundPosition: 'center', display: 'none', pointerEvents: 'none' })
+    reveal.appendChild(alternateLayer)
+    const getAlternate = (element) => {
+      const image = element?.querySelector('img')
+      if (!image) return null
+      const source = image.currentSrc || image.src
+      const file = source.split('/').pop()
+      const alternatives = { 'aj-overseas.png': 'aj-overseas-showcase.svg', 'career-ai-pro.png': 'career-ai-showcase.svg', 'erp-management.jpg': 'screenshots/erp-inventory.jpg', 'steel-quotes-quotation.png': 'screenshots/steel-quotes-workspace.png' }
+      if (!alternatives[file]) return null
+      const url = new URL(import.meta.env.BASE_URL + 'images/' + alternatives[file], location.origin).href
+      if (!alternateImages.has(url)) { const preload = new Image(); preload.src = url; alternateImages.set(url, preload) }
+      const preload = alternateImages.get(url)
+      return preload.complete && preload.naturalWidth ? url : null
+    }
     let target = null, tx = 0, ty = 0, cx = 0, cy = 0, radius = 0
     let liquidFrame = 0, last = 0, angle = 0, stretch = 0
     let touchId = null, touchStart = 0, releaseAt = 0, touchMode = false
@@ -57,7 +73,13 @@ export default function CursorBrushTrail() {
     const paintLiquid = (now) => {
       liquidFrame = 0
       if (reducedMotion.matches || (!touchMode && !active) || !target?.isConnected) { clearLiquid(); return }
-      const bounds = target.getBoundingClientRect()
+      const bounds = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }
+      const preview = document.elementFromPoint(tx, ty)?.closest(selector)
+      const alternate = getAlternate(preview)
+      if (alternate) {
+        const rect = preview.getBoundingClientRect()
+        Object.assign(alternateLayer.style, { display: 'block', left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', backgroundImage: 'url("' + alternate + '")', borderRadius: getComputedStyle(preview).borderRadius })
+      } else alternateLayer.style.display = 'none'
       const inside = tx >= bounds.left && tx <= bounds.right && ty >= bounds.top && ty <= bounds.bottom
       const dx = tx - cx, dy = ty - cy
       cx += dx * .23
@@ -85,7 +107,7 @@ export default function CursorBrushTrail() {
     }
     const moveLiquid = (event) => {
       if (touchMode) clearLiquid()
-      const next = event.target instanceof Element ? event.target.closest(selector) : null
+      const next = event.target instanceof Element && !event.target.closest('.hero-visual, canvas, input, textarea, select, [role="dialog"]') ? document.body : null
       if (!next || event.buttons) { clearLiquid(); return }
       tx = event.clientX
       ty = event.clientY
@@ -99,7 +121,7 @@ export default function CursorBrushTrail() {
     const onTouchDown = (event) => {
       if (event.pointerType !== 'touch' || reducedMotion.matches) return
       if (!event.isPrimary) { clearLiquid(); return }
-      const next = event.target instanceof Element ? event.target.closest(selector) : null
+      const next = event.target instanceof Element && !event.target.closest('.hero-visual, canvas, input, textarea, select, [role="dialog"]') ? document.body : null
       clearLiquid()
       if (!next) return
       target = next
@@ -170,7 +192,7 @@ export default function CursorBrushTrail() {
           context.moveTo(from.x, from.y)
           context.lineTo(to.x, to.y)
           context.lineWidth = 1 + 2.4 * freshness
-          context.strokeStyle = `rgba(87, 111, 61, ${(0.43 * freshness * freshness).toFixed(3)})`
+          context.strokeStyle = `rgba(91, 88, 84, ${(0.43 * freshness * freshness).toFixed(3)})`
           context.stroke()
         }
       }
@@ -182,9 +204,9 @@ export default function CursorBrushTrail() {
         const radius = 2.5 + 5 * (1 - life)
         context.beginPath()
         context.arc(bubble.x, bubble.y, radius, 0, Math.PI * 2)
-        context.fillStyle = `rgba(183, 198, 157, ${(0.28 * life).toFixed(3)})`
+        context.fillStyle = `rgba(208, 203, 196, ${(0.28 * life).toFixed(3)})`
         context.fill()
-        context.strokeStyle = `rgba(79, 105, 55, ${(0.68 * life).toFixed(3)})`
+        context.strokeStyle = `rgba(91, 88, 84, ${(0.68 * life).toFixed(3)})`
         context.lineWidth = 1.1
         context.stroke()
       }
