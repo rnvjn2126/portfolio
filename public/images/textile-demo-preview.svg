@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="Illustrated textile website concept preview">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#ede6d8"/><stop offset="1" stop-color="#a8aa92"/></linearGradient><linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#7a8b75"/><stop offset=".5" stop-color="#d5c2aa"/><stop offset="1" stop-color="#a98d77"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="20" flood-opacity=".18"/></filter></defs>
+<rect width="1200" height="740" fill="#d5d7c8"/><rect x="85" y="65" width="1030" height="620" rx="22" fill="#fffdf7" filter="url(#shadow)"/>
+<rect x="85" y="65" width="1030" height="56" rx="22" fill="#f6f3ed"/><rect x="85" y="99" width="1030" height="22" fill="#f6f3ed"/>
+<circle cx="115" cy="92" r="6" fill="#d5a69b"/><circle cx="137" cy="92" r="6" fill="#dcc8a1"/><circle cx="159" cy="92" r="6" fill="#a8b6a4"/>
+<text x="145" y="173" fill="#425340" font-family="Georgia,serif" font-size="27">ATELIER TEXTILES</text><text x="825" y="168" fill="#667463" font-family="Arial,sans-serif" font-size="14">COLLECTIONS   ABOUT   CONTACT</text>
+<rect x="118" y="198" width="964" height="448" rx="5" fill="url(#g)"/>
+<path d="M625 198h457v448H600c65-120 32-214 25-448z" fill="#bab8a7" opacity=".6"/>
+<path d="M704 196c-44 91-9 153-37 249-20 71-7 115-43 201h350c-43-92-1-154-14-251-13-91-26-149 5-199z" fill="url(#cloth)"/>
+<path d="M760 198c-30 99 18 158-3 243-17 72-8 135-26 205M850 198c-33 112 24 155-5 251-17 58 13 132-6 197M935 198c-20 104 29 153 7 250-17 74 13 127 2 198" stroke="#eee1d0" stroke-width="8" opacity=".5" fill="none"/>
+<text x="164" y="351" font-family="Georgia,serif" font-size="65" fill="#334331">Woven with</text><text x="164" y="425" font-family="Georgia,serif" font-style="italic" font-size="65" fill="#334331">intention.</text>
+<text x="167" y="482" font-family="Arial,sans-serif" font-size="17" fill="#52634f">Timeless textures. Thoughtful craftsmanship.</text>
+<rect x="165" y="519" width="184" height="49" rx="4" fill="#52643e"/><text x="190" y="550" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#ffffff">EXPLORE FABRICS</text>
+<rect x="952" y="599" width="106" height="22" rx="11" fill="#fffaf0" opacity=".8"/><text x="962" y="614" font-family="Arial,sans-serif" font-size="10" fill="#55634b">DESIGN CONCEPT</text></svg>
