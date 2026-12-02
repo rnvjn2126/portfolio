@@ -9,7 +9,7 @@ export const site = {
   availability: 'Open to new projects',
   socials: [
     { label: 'GitHub', href: 'https://github.com/rnvjn2126' },
-    { label: 'Instagram', href: 'https://www.instagram.com/aarnav_jain.21' },
+    { label: 'Instagram', href: 'https://www.instagram.com/thebusinessdevs/' },
   ],
   skills: ['React', 'JavaScript', 'Python', 'Django', 'Streamlit', 'PostgreSQL', 'SQLite', 'Docker', 'ReportLab', 'HTML & CSS', 'UI / UX', 'Responsive design', 'Git'],
   services: [
