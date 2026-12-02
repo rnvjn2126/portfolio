@@ -39,7 +39,7 @@ export default function ProjectDetails() {
         </section>
       )}
 
-      <img className="detail-cover" src={project.cover} alt={project.coverAlt} decoding="async" onError={event => { const image = event.currentTarget; if (project.fallbackCover && !image.dataset.fallbackApplied) { image.dataset.fallbackApplied = 'true'; image.src = project.fallbackCover } }} />
+      <img className={`detail-cover${project.status === 'demo' ? ' detail-cover--demo' : ''}`} src={project.cover} alt={project.coverAlt} decoding="async" onError={event => { const image = event.currentTarget; if (project.fallbackCover && !image.dataset.fallbackApplied) { image.dataset.fallbackApplied = 'true'; image.src = project.fallbackCover } }} />
       <p className="projects-note">
         {project.status === 'demo'
           ? 'Illustrated concept preview (not an actual website screenshot). Use View live project below to open the interactive demonstration.'
