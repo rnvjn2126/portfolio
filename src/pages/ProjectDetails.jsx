@@ -42,7 +42,7 @@ export default function ProjectDetails() {
       <img className={`detail-cover${project.status === 'demo' ? ' detail-cover--demo' : ''}`} src={project.cover} alt={project.coverAlt} decoding="async" onError={event => { const image = event.currentTarget; if (project.fallbackCover && !image.dataset.fallbackApplied) { image.dataset.fallbackApplied = 'true'; image.src = project.fallbackCover } }} />
       <p className="projects-note">
         {project.status === 'demo'
-          ? 'Illustrated concept preview (not an actual website screenshot). Use View live project below to open the interactive demonstration.'
+          ? 'Website screenshot preview. Use View live project below to open the interactive demonstration.'
           : project.developmentNote
             ? 'A genuine screenshot from a temporary Django demo with synthetic example records. This project runs locally and is not publicly hosted.'
             : 'Preview of the live application when available, with an illustrated fallback. Use the View live project button below to explore the working project.'}
