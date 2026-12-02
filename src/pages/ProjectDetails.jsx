@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Download, FileText, Sparkles } from 'lucide-react'
+import { Download, FileText, Sparkles } from 'lucide-react'
 import { EmailTrigger } from '../components/EmailContact'
 import { projects } from '../data/projects'
 import Button from '../components/Button'
@@ -12,14 +12,14 @@ export default function ProjectDetails() {
     return (
       <section className="page-section shell">
         <h1 className="page-heading">Project not found.</h1>
-        <Link className="text-link" to="/projects"><ArrowLeft size={16} /> Back to projects</Link>
+        <Link className="text-link" to="/projects"> Back to projects</Link>
       </section>
     )
   }
 
   return (
     <section className="page-section shell detail-page">
-      <Link className="text-link detail-back" to="/projects"><ArrowLeft size={20} aria-hidden="true" /><span>Back to all projects</span></Link>
+      <Link className="text-link detail-back" to="/projects"><span>Back to all projects</span></Link>
       <div className="detail-heading">
         <span className="eyebrow">{project.category} / {project.year}</span>
         <h1 className="page-heading">{project.title}<span className="gradient-text">.</span></h1>
@@ -34,7 +34,7 @@ export default function ProjectDetails() {
             <span className="erp-custom-demo-note">The screens below show a working demo. Your version can be designed around your own workflows.</span>
           </div>
           <EmailTrigger className="erp-custom-cta">
-            Discuss your ERP needs <ArrowUpRight size={18} aria-hidden="true" />
+            Discuss your ERP needs 
           </EmailTrigger>
         </section>
       )}
@@ -55,7 +55,7 @@ export default function ProjectDetails() {
           <div className="tag-row detail-tags">
             {project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}
           </div>
-          {project.githubUrl && <a className="text-link" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View source on GitHub <ArrowUpRight size={16} /></a>}
+          {project.githubUrl && <a className="text-link" href={project.githubUrl} target="_blank" rel="noopener noreferrer">View source on GitHub </a>}
         </aside>
       </div>
 
@@ -133,7 +133,7 @@ export default function ProjectDetails() {
                 aria-label={'Open research manuscript by ' + project.paper.author + ' in a new tab'}
               >
                 <span>Read manuscript</span>
-                <ArrowUpRight size={17} aria-hidden="true" />
+                
               </a>
               <a
                 className="research-paper-download"
@@ -159,12 +159,12 @@ export default function ProjectDetails() {
             aria-label={'View live ' + project.title + ' website in a new tab'}
           >
             <span>View live project</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+            
           </a>
         ) : project.customizable ? (
           <EmailTrigger className="detail-live-button" aria-label="Discuss building an ERP to your specifications">
             <span>Discuss your ERP</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+            
           </EmailTrigger>
         ) : project.githubUrl ? (
           <a
@@ -175,12 +175,12 @@ export default function ProjectDetails() {
             aria-label={'View ' + project.title + ' source code in a new tab'}
           >
             <span>View project source</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+            
           </a>
         ) : (
           <Link className="detail-live-button" to="/projects">
             <span>Explore other projects</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+            
           </Link>
         )}
         <Button to="/projects" variant="secondary" magnetic={false}>Browse all projects</Button>
