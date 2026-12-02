@@ -480,7 +480,7 @@ function Contact() {
 
                 <span className="contact-card-text">
                   <strong>Instagram</strong>
-                  <span>@aarnav_jain.21</span>
+                  <span>@thebusinessdevs</span>
                 </span>
 
                 <ArrowUpRight
