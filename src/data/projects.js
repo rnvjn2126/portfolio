@@ -108,7 +108,7 @@ export const projects = [
       { src: import.meta.env.BASE_URL + 'images/screenshots/steel-quotes-enquiry.png', alt: 'Supplier offer comparison in the running steel quoting app', label: '02 / Supplier comparison' },
       { src: import.meta.env.BASE_URL + 'images/screenshots/steel-quotes-quotation.png', alt: 'Margin-aware steel quotation detail in the running Django app', label: '03 / Quotation pricing' },
     ],
-  }
+  },
   {
     slug: 'textile-company-demo',
     number: '05',
