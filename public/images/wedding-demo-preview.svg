@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="Illustrated wedding photography studio website concept preview">
+<defs><linearGradient id="b" x1="0" x2="1" y2="1"><stop stop-color="#e8d7ce"/><stop offset="1" stop-color="#c6b29e"/></linearGradient><linearGradient id="photo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a38b79"/><stop offset=".48" stop-color="#e2c6ad"/><stop offset="1" stop-color="#6b625b"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-opacity=".18"/></filter></defs>
+<rect width="1200" height="740" fill="#ddd0c6"/><rect x="85" y="65" width="1030" height="620" rx="22" fill="#fffaf5" filter="url(#sh)"/>
+<rect x="85" y="65" width="1030" height="56" rx="22" fill="#f6f0eb"/><rect x="85" y="99" width="1030" height="22" fill="#f6f0eb"/>
+<circle cx="115" cy="92" r="6" fill="#d5a69b"/><circle cx="137" cy="92" r="6" fill="#dcc8a1"/><circle cx="159" cy="92" r="6" fill="#a8b6a4"/>
+<text x="149" y="167" fill="#806d60" font-family="Georgia,serif" font-size="29" font-style="italic">Vesper Studio</text><text x="829" y="164" fill="#918278" font-family="Arial,sans-serif" font-size="13">STORIES    GALLERY    ENQUIRE</text>
+<rect x="118" y="194" width="964" height="449" fill="url(#b)"/>
+<rect x="559" y="215" width="446" height="405" rx="2" fill="url(#photo)"/>
+<circle cx="779" cy="318" r="112" fill="#fae2c2" opacity=".35"/>
+<path d="M692 599c-20-107 20-151 41-200 24-56 47-48 61-48 27 2 48 25 50 66 8 51 30 96 76 182z" fill="#f2e6dc"/>
+<path d="M735 414c-22-50 4-98 30-98 30 0 35 46 23 77z" fill="#6a5348"/><path d="M825 595c-10-62-5-100-32-151-15-29 4-66 27-67 27 1 45 39 47 78 1 43 17 91 24 140z" fill="#534942"/>
+<path d="M718 601c65-78 105-98 170-24" fill="none" stroke="#fff9f0" stroke-width="24" opacity=".65"/>
+<text x="157" y="322" font-family="Georgia,serif" fill="#6c554c" font-size="60">Every love</text><text x="157" y="392" font-family="Georgia,serif" font-style="italic" fill="#6c554c" font-size="60">has a story.</text>
+<text x="160" y="454" font-family="Arial,sans-serif" fill="#79685f" font-size="17">Moments worth remembering, beautifully.</text>
+<rect x="158" y="498" width="178" height="49" rx="3" fill="#796356"/><text x="184" y="529" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#fff">VIEW THE GALLERY</text>
+<rect x="898" y="591" width="96" height="21" rx="10" fill="#fff6ec" opacity=".83"/><text x="904" y="605" font-family="Arial,sans-serif" font-size="10" fill="#846d60">DESIGN CONCEPT</text></svg>
