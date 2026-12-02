@@ -1,21 +1,5 @@
 
-import {
-  ArrowDown,
-  ArrowUpRight,
-  MoveUpRight,
-  Sparkles,
-  FileText,
-  Instagram,
-  Mail,
-  Code2,
-  Palette,
-  Boxes,
-  BrainCircuit,
-  Server,
-  ChartNoAxesCombined,
-  Workflow,
-  Lightbulb,
-} from 'lucide-react'
+import { MoveUpRight, Sparkles, FileText, Instagram, Mail, Code2, Palette, Boxes, BrainCircuit, Server, ChartNoAxesCombined, Workflow, Lightbulb } from 'lucide-react'
 
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
@@ -98,7 +82,7 @@ function Hero() {
         <div className="hero-visual__footer"><span>FORMULA 1 / EXPLODED VIEW</span><span>HOVER OR FOCUS TO EXPLORE</span></div>
       </div>
       <div className="hero-bottom">
-        <span>SCROLL TO EXPLORE <ArrowDown size={14} /></span>
+        <span>SCROLL TO EXPLORE </span>
         <span>{site.location}</span>
       </div>
 
@@ -244,7 +228,7 @@ function About() {
             </p>
 
             <Link className="text-link" to="/#contact">
-              More about me <ArrowUpRight size={16} />
+              More about me 
             </Link>
             <div className="about-coffee-wrap"><CoffeeHeartArt /></div>
           </div>
@@ -279,7 +263,7 @@ function HomeProjectCard({ project, index }) {
         <p>{project.description}</p>
         {project.customizable && <span className="home-project-special">Built to your specifications</span>}
         {project.paper && <span className="home-project-special">Related research paper</span>}
-        <span className="home-project-action">Explore project <ArrowUpRight size={16} aria-hidden="true" /></span>
+        <span className="home-project-action">Explore project </span>
       </div>
     </Link>
   )
@@ -306,7 +290,7 @@ function Work() {
         <section className="home-wip" aria-labelledby="home-wip-heading">
           <div className="home-wip-heading">
             <div><span className="home-wip-kicker">CURRENTLY BUILDING</span><h3 id="home-wip-heading">Work in progress.</h3></div>
-            <Link className="home-wip-all" to="/projects">See all projects <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Link className="home-wip-all" to="/projects">See all projects </Link>
           </div>
           <div className="home-wip-list">
             {inProgress.map(project => (
@@ -320,7 +304,7 @@ function Work() {
                   <strong>{project.title}</strong>
                   <span>{project.description}</span>
                 </span>
-                <ArrowUpRight className="home-wip-arrow" size={21} aria-hidden="true" />
+                
               </Link>
             ))}
           </div>
@@ -353,7 +337,7 @@ function Research() {
 
         <h2 className="section-heading research-main-heading">
           <Link className="research-heading-link" to="/projects/Career AI Pro">
-            Research & Publications <ArrowUpRight size={25} aria-hidden="true" />
+            Research & Publications 
           </Link>
         </h2>
 
@@ -369,7 +353,7 @@ function Research() {
           </div>
           <span className="research-manuscript-link">
             <span>Explore research paper</span>
-            <ArrowUpRight size={20} />
+            
           </span>
         </Link>
       </Reveal>
@@ -456,10 +440,7 @@ function Contact() {
                 <span>{site.email}</span>
               </span>
 
-              <ArrowUpRight
-                className="contact-card-arrow"
-                size={22}
-              />
+              
             </EmailTrigger>
 
             {/* Instagram card */}
@@ -483,10 +464,7 @@ function Contact() {
                   <span>@thebusinessdevs</span>
                 </span>
 
-                <ArrowUpRight
-                  className="contact-card-arrow"
-                  size={22}
-                />
+                
               </a>
             )}
           </div>
