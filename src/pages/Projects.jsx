@@ -8,25 +8,10 @@ import ProjectCard from '../components/ProjectCard'
 import ProgressiveImage from '../components/ProgressiveImage'
 import { projects } from '../data/projects'
 
-const mainProjects = projects.filter(project => project.status !== 'work-in-progress')
+const mainProjects = projects.filter(project => project.status !== 'work-in-progress' && project.status !== 'demo')
 const projectsInProgress = projects.filter(project => project.status === 'work-in-progress')
 
-const demoProjects = [
-  {
-    title: 'Textile Company Website Demo',
-    type: 'Textile company website',
-    description: 'A website concept for a textile company, showcasing its brand and products.',
-    url: 'http://superb-halva-318657.netlify.app/',
-    label: '01 / TEXTILE WEBSITE',
-  },
-  {
-    title: 'Wedding Photography Studio Demo',
-    type: 'Wedding photography website',
-    description: 'A portfolio website concept for a wedding photography studio, focused on presenting its photography and inviting enquiries.',
-    url: 'https://weddingdemobytbd.tiiny.site',
-    label: '02 / PHOTOGRAPHY WEBSITE',
-  },
-]
+const demoProjects = projects.filter(project => project.status === 'demo')
 
 export default function Projects() {
   const categories = ['All', ...new Set(mainProjects.map(project => project.category)), 'Work in progress', 'Demos']
@@ -143,27 +128,15 @@ export default function Projects() {
             </div>
             <p>Explore website concepts in action. These are demonstrations, shown separately from client work.</p>
           </div>
-          <div className="projects-demos-grid">
-            {demoProjects.map(demo => (
-              <a className="projects-demo-card" key={demo.url} href={demo.url} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + demo.title + ' in a new tab'}>
-                <div className="projects-demo-art" aria-hidden="true">
-                  <span className="projects-demo-browser"><span /><span /><span /></span>
-                  <span className="projects-demo-art-title">{demo.title}</span>
-                  <span className="projects-demo-art-subtitle">LIVE WEBSITE PREVIEW</span>
-                </div>
-                <div className="projects-demo-copy">
-                  <span className="projects-demo-label">{demo.label}</span>
-                  <h3>{demo.title}</h3>
-                  <p>{demo.description}</p>
-                  <span className="projects-demo-footer"><span>{demo.type}</span><strong>View live demo </strong></span>
-                </div>
-              </a>
+          <div className="project-grid project-grid--listing">
+            {demoProjects.map((project, index) => (
+              <ProjectCard key={project.slug} project={project} index={index} showActions />
             ))}
           </div>
         </section>
       )}
       {visibleCount === 0 && <p className="body-copy">No projects in this category yet.</p>}
-      <p className="projects-note">Previews are genuine application screenshots when available, with an illustrated fallback. Public projects have live demo links; the private ERP is represented by fictional demo data, and active prototypes are shown separately.</p>
+      <p className="projects-note">Project previews use screenshots when available or clearly identified illustrations. Demo concepts are separate from completed client work; ERP demonstration data is fictional, and active prototypes are shown separately.</p>
     </section>
   )
 }
