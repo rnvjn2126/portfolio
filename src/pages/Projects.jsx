@@ -13,18 +13,18 @@ const projectsInProgress = projects.filter(project => project.status === 'work-i
 
 const demoProjects = [
   {
-    title: 'Website Demo',
-    type: 'Business website concept',
-    description: 'A live website demo showcasing a business-focused web experience.',
+    title: 'Textile Company Website Demo',
+    type: 'Textile company website',
+    description: 'A website concept for a textile company, showcasing its brand and products.',
     url: 'http://superb-halva-318657.netlify.app/',
-    label: '01 / WEBSITE DEMO',
+    label: '01 / TEXTILE WEBSITE',
   },
   {
-    title: 'Wedding Website Demo',
-    type: 'Wedding & events concept',
-    description: 'A live website concept for wedding and event-focused presentation.',
+    title: 'Wedding Photography Studio Demo',
+    type: 'Wedding photography website',
+    description: 'A portfolio website concept for a wedding photography studio, focused on presenting its photography and inviting enquiries.',
     url: 'https://weddingdemobytbd.tiiny.site',
-    label: '02 / WEDDING DEMO',
+    label: '02 / PHOTOGRAPHY WEBSITE',
   },
 ]
 
