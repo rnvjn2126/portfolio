@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, FileText, Github, Globe, Mail, Sparkles } from 'lucide-react'
+import { FileText, Github, Globe, Mail, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { EmailTrigger } from './EmailContact'
@@ -22,12 +22,12 @@ export default function ProjectCard({ project, index = 0, showActions = false })
           alt={project.coverAlt || project.title + ' project preview'}
           className="project-image" />
         <span className="project-image-number">{project.number} / SELECTED WORK</span>
-        <span className="image-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
+        <span className="image-arrow" aria-hidden="true"></span>
       </Link>
       <div className="project-card-body">
         <div className="project-meta"><span>{project.category}</span><span>{project.year}</span></div>
         <Link to={'/projects/' + project.slug} className="project-title-link">
-          <h3>{project.title}<ArrowUpRight size={19} aria-hidden="true" /></h3>
+          <h3>{project.title}</h3>
         </Link>
         <p>{project.description}</p>
         {project.customizable && (
@@ -48,7 +48,7 @@ export default function ProjectCard({ project, index = 0, showActions = false })
           >
             <FileText size={17} aria-hidden="true" />
             <span>Related research paper</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
+            
           </Link>
         )}
         {showActions ? (
@@ -58,13 +58,13 @@ export default function ProjectCard({ project, index = 0, showActions = false })
                 <a className="project-live-button" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={'Open live demo of ' + project.title + ' in a new tab'}>
                   <Globe size={17} aria-hidden="true" />
                   <span>View live project</span>
-                  <ArrowUpRight className="project-live-arrow" size={16} aria-hidden="true" />
+                  
                 </a>
               ) : project.customizable ? (
                 <EmailTrigger className="project-live-button project-consult-button" aria-label="Discuss an ERP tailored to your business">
                   <Mail size={17} aria-hidden="true" />
                   <span>Discuss custom ERP</span>
-                  <ArrowUpRight className="project-live-arrow" size={16} aria-hidden="true" />
+                  
                 </EmailTrigger>
               ) : (
                 <span className="project-action-blank" aria-hidden="true" />
@@ -81,13 +81,13 @@ export default function ProjectCard({ project, index = 0, showActions = false })
               )}
               <Link className="project-details-button" to={'/projects/' + project.slug} aria-label={'Read the ' + project.title + ' case study'}>
                 <span>Details</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                
               </Link>
             </div>
           </div>
         ) : (
           <Link className="project-case-link" to={'/projects/' + project.slug}>
-            View project details <ArrowUpRight size={16} aria-hidden="true" />
+            View project details 
           </Link>
         )}
       </div>
