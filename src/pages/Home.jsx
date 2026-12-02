@@ -270,7 +270,7 @@ function HomeProjectCard({ project, index }) {
 }
 
 function Work() {
-  const completed = projects.filter(project => project.status !== 'work-in-progress')
+  const completed = projects.filter(project => project.status !== 'work-in-progress' && project.status !== 'demo')
   const inProgress = projects.filter(project => project.status === 'work-in-progress')
   return (
     <section className="section shell work-section" id="work">
