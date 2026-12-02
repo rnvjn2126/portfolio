@@ -22,7 +22,6 @@ export default function ProjectCard({ project, index = 0, showActions = false })
           alt={project.coverAlt || project.title + ' project preview'}
           className="project-image" />
         <span className="project-image-number">{project.number} / SELECTED WORK</span>
-        <span className="image-arrow" aria-hidden="true"></span>
       </Link>
       <div className="project-card-body">
         <div className="project-meta"><span>{project.category}</span><span>{project.year}</span></div>
