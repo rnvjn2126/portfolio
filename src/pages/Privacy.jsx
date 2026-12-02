@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { site } from '../data/site'
 import { EmailTrigger } from '../components/EmailContact'
 
@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <main className="page-section shell privacy-page">
       <Link className="text-link detail-back" to="/">
-        <ArrowLeft size={19} aria-hidden="true" /> Back to homepage
+         Back to homepage
       </Link>
       <span className="eyebrow">PRIVACY & TRANSPARENCY</span>
       <h1 className="page-heading">Privacy <span className="gradient-text">notice.</span></h1>
