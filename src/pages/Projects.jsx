@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Clock3 } from 'lucide-react'
+import { Clock3 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectCard from '../components/ProjectCard'
@@ -64,7 +64,7 @@ export default function Projects() {
           </div>
           <div className="projects-intro-aside">
             <p>Web experiences, career tools and customizable business software. Explore finished case studies and what's coming next.</p>
-            <span>Explore the work below <ArrowUpRight size={15} aria-hidden="true" /></span>
+            <span>Explore the work below </span>
           </div>
         </div>
       </Reveal>
@@ -126,9 +126,9 @@ export default function Projects() {
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <span className="projects-wip-tags">{project.tags.slice(0, 4).join('  ·  ')}</span>
-                  <span className="projects-wip-link">Explore progress <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  <span className="projects-wip-link">Explore progress </span>
                 </div>
-                <ArrowUpRight size={21} className="projects-wip-corner" aria-hidden="true" />
+                
               </Link>
             ))}
           </div>
@@ -155,7 +155,7 @@ export default function Projects() {
                   <span className="projects-demo-label">{demo.label}</span>
                   <h3>{demo.title}</h3>
                   <p>{demo.description}</p>
-                  <span className="projects-demo-footer"><span>{demo.type}</span><strong>View live demo <ArrowUpRight size={16} aria-hidden="true" /></strong></span>
+                  <span className="projects-demo-footer"><span>{demo.type}</span><strong>View live demo </strong></span>
                 </div>
               </a>
             ))}
