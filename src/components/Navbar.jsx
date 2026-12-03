@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { site } from '../data/site'
 
-const links = ['Home', 'About', 'Projects', 'Research', 'Services', 'Contact'].map(label => ({
+const links = ['Home', 'Projects', 'Research', 'Contact'].map(label => ({
   label, to: label === 'Home' ? '/' : '/' + label.toLowerCase(),
 }))
 

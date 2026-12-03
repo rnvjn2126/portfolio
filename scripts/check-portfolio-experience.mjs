@@ -39,11 +39,12 @@ try {
       assert(await page.locator('.cursor-brush-trail').count() === 0, 'Cursor trail mounted')
       assert(await page.locator('.hero-car canvas').count() === 1, 'Original car missing')
       for (const route of ['about', 'research', 'services', 'contact']) {
-        await page.goto(root + '#/#' + route)
-        await page.waitForURL(root + '#/' + route)
+        const homeSection = route === 'about' || route === 'services'
+        await page.goto(root + (homeSection ? '#/' : '#/#') + route)
+        await page.waitForURL(root + (homeSection ? '#/#' : '#/') + route)
         await page.locator('main h1').waitFor()
         assert(await page.locator('.nav-links [aria-current="page"]').innerText() ===
-          route[0].toUpperCase() + route.slice(1), 'Active navigation mismatch')
+          (homeSection ? 'Home' : route[0].toUpperCase() + route.slice(1)), 'Active navigation mismatch')
         if (route === 'about') assert(await page.locator('.coffee-art svg').count() === 1, 'Coffee art missing')
         if (route === 'services') {
           assert(await page.locator('.service-tile').count() === 8, 'Service listing incomplete')

@@ -3,7 +3,6 @@
 .hero .hero-feature, .hero .hero-visual, .about-section .about-copy,
 .about-section .about-heading-art, .about-section .about-principles,
 .about-section .skills-strip, .research-section, .research-section .research-publication,
-.contact-section .contact-panel, .contact-section .contact-card,
 .work-section .home-wip, .work-section .home-wip-entry,
 .projects-page .projects-intro-aside, .projects-page .projects-wip,
 .projects-page .projects-demos, .projects-page .projects-wip-card,
@@ -16,8 +15,7 @@
 .hero .hero-feature::before, .hero .hero-feature::after,
 .hero .hero-visual::before, .hero .hero-visual::after,
 .about-section .about-copy::before, .about-section .about-copy::after,
-.contact-panel::before, .contact-panel::after, .contact-orb,
-.contact-card-hover-art, .service-tile::before, .service-tile::after { display: none !important; }
+.service-tile::before, .service-tile::after { display: none !important; }
 /* Do not change dimensions or interaction of the hero car canvas. */
 .about-section .about-copy { padding: 0 !important; }
 .about-section .about-principles { padding: 20px 0 0 !important; }
@@ -75,10 +73,7 @@
 .work-section .home-wip, .projects-page .projects-wip, .projects-page .projects-demos { padding-inline: 0 !important; }
 .work-section .home-wip-entry, .projects-page .projects-wip-card { border-top: 1px solid var(--editorial-rule) !important; padding: 22px 0 !important; transform: none !important; }
 .research-section .research-publication { border-block: 1px solid var(--editorial-rule) !important; padding-inline: 0 !important; }
-.contact-section .contact-panel { padding: clamp(36px,7vw,88px) 0 !important; text-align: left !important; border-top: 1px solid var(--editorial-rule) !important; }
 .contact-section .contact-panel h1 { font-size: clamp(44px,7.5vw,105px) !important; line-height: .99 !important; }
-.contact-section .contact-links { max-width: 100% !important; margin-inline: 0 !important; }
-.contact-section .contact-card { border-bottom: 1px solid var(--editorial-rule) !important; padding: 20px 0 !important; transform: none !important; }
 .detail-page .detail-sidebar, .detail-page .detail-capability, .detail-page .research-paper-card, .detail-page .erp-custom-banner { border-top: 1px solid var(--editorial-rule) !important; padding: 24px 0 !important; }
 .detail-page .detail-capabilities-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 0 36px !important; }
 .detail-page .detail-gallery-item { padding: 0 !important; }
@@ -100,6 +95,4 @@
 .hero .hero-visual__heading span, .hero .hero-visual__footer span { color: #39482c !important; }
 main > .section, main > .contact-section { padding-top: clamp(7rem, 12vw, 11rem); }
 .contact-section .contact-panel h1 { margin-block: .35em; letter-spacing: -.055em; }
-.contact-section .contact-links { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
-.contact-section .contact-links .text-link { color: inherit; background: transparent; border: 0; font: inherit; padding: .75rem 0; text-decoration: underline; text-underline-offset: .3em; }
 .hero.shell .hero-visual .hero-car > .hero-car__status { color: #39482c; text-shadow: none; }

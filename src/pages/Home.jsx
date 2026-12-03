@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { Instagram, Mail, Sparkles } from 'lucide-react'
 
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
@@ -13,7 +13,7 @@ import { EmailTrigger } from '../components/EmailContact'
 
 
 
-export default function Home() {
+function Hero() {
   const ref = useRef(null)
   const reduceMotion = useReducedMotion()
 
@@ -185,7 +185,7 @@ function CoffeeHeartArt() {
   )
 }
 
-export function About() {
+function About() {
   return (
     <section className="section shell about-section" id="about">
       <Reveal>
@@ -198,11 +198,11 @@ export function About() {
       <div className="about-grid">
         <Reveal>
           <div className="about-heading-art">
-            <h1 className="section-heading">
+            <h2 className="section-heading">
               Curiosity meets
               <br />
               <span className="muted">craft.</span>
-            </h1>
+            </h2>
             <div className="about-principles">
               <span>MY APPROACH</span>
               <div><b>01</b><strong>Understand the real problem</strong></div>
@@ -279,7 +279,7 @@ export function Research() {
           </div>
           <span className="research-manuscript-link">
             <span>Explore research paper</span>
-            
+
           </span>
         </Link>
       </Reveal>
@@ -287,7 +287,7 @@ export function Research() {
   )
 }
 
-export function Services() {
+function Services() {
   return (
     <section className="section shell services-section" id="services">
       <div className="section-kicker">
@@ -296,11 +296,11 @@ export function Services() {
       </div>
 
       <div className="section-title-row">
-        <h1 className="section-heading">
+        <h2 className="section-heading">
           Good work starts
           <br />
           <span className="muted">with a good plan.</span>
-        </h1>
+        </h2>
 
         <p className="body-copy">
           From a responsive website to an ERP built around your business,
@@ -349,15 +349,61 @@ export function Contact() {
           </p>
 
           <div className="contact-links">
-            <EmailTrigger className="text-link email-card" aria-label={'Contact me by email: ' + site.email}>
-              {site.email}
+            {/* Email card */}
+            <EmailTrigger className="contact-card email-card" aria-label={'Contact me by email: ' + site.email}>
+              <span className="contact-card-hover-art" aria-hidden="true">
+                <Mail size={115} />
+              </span>
+
+              <span className="contact-card-icon">
+                <Mail size={25} />
+              </span>
+
+              <span className="contact-card-text">
+                <strong>Email</strong>
+                <span>{site.email}</span>
+              </span>
+
+
             </EmailTrigger>
-            {instagram && <a className="text-link" href={instagram.href} target="_blank" rel="noopener noreferrer">
-              Instagram · @thebusinessdevs
-            </a>}
+
+            {/* Instagram card */}
+            {instagram && (
+              <a
+                className="contact-card instagram-card"
+                href={instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-card-hover-art" aria-hidden="true">
+                  <Instagram size={115} />
+                </span>
+
+                <span className="contact-card-icon">
+                  <Instagram size={25} />
+                </span>
+
+                <span className="contact-card-text">
+                  <strong>Instagram</strong>
+                  <span>@thebusinessdevs</span>
+                </span>
+
+
+              </a>
+            )}
           </div>
         </div>
       </Reveal>
     </section>
+  )
+}
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Services />
+    </>
   )
 }

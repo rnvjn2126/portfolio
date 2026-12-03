@@ -5,7 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { EmailContactProvider } from './components/EmailContact'
 import { ScrollProgress } from './components/MotionPrimitives'
-import Home, { About, Research, Services, Contact } from './pages/Home'
+import Home, { Research, Contact } from './pages/Home'
 import Projects from './pages/Projects'
 import ProjectDetails from './pages/ProjectDetails'
 import Privacy from './pages/Privacy'
@@ -16,7 +16,7 @@ function App() {
   const pageInitial = reduceMotion ? false : { opacity: 0, y: 12 }
   const pageTransition = { duration: reduceMotion ? 0 : .4 }
 
-  useEffect(() => { if (!location.hash) window.scrollTo(0, 0) }, [location.pathname])
+  useEffect(() => { if (!location.hash) window.scrollTo(0, 0) }, [location.pathname, location.hash])
   useEffect(() => {
     if (!location.hash) return
     let targetId
@@ -32,7 +32,7 @@ function App() {
     return () => window.cancelAnimationFrame(frameId)
   }, [location.pathname, location.hash, reduceMotion])
 
-  const legacyRoutes = { '#about': '/about', '#work': '/projects', '#projects': '/projects', '#research': '/research', '#services': '/services', '#contact': '/contact' }
+  const legacyRoutes = { '#work': '/projects', '#projects': '/projects', '#research': '/research', '#contact': '/contact' }
   const legacyPath = location.pathname === '/' && legacyRoutes[location.hash]
 
   return <EmailContactProvider>
@@ -42,9 +42,9 @@ function App() {
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={legacyPath ? <Navigate to={legacyPath} replace /> : <motion.div initial={pageInitial} animate={{ opacity: 1, y: 0 }} transition={pageTransition}><Home /></motion.div>} />
       <Route path="/projects" element={<motion.div initial={pageInitial} animate={{ opacity: 1, y: 0 }} transition={pageTransition}><Projects /></motion.div>} />
-      <Route path="/about" element={<About />} />
+      <Route path="/about" element={<Navigate to="/#about" replace />} />
       <Route path="/research" element={<Research />} />
-      <Route path="/services" element={<Services />} />
+      <Route path="/services" element={<Navigate to="/#services" replace />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/work" element={<Navigate to="/projects" replace />} />
       <Route path="/projects/:slug" element={<ProjectDetails />} />
