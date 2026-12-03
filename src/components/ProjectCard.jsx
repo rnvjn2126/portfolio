@@ -28,7 +28,7 @@ export default function ProjectCard({ project, index = 0, showActions = false })
         <Link to={'/projects/' + project.slug} className="project-title-link">
           <h3>{project.title}</h3>
         </Link>
-        <p>{project.description}</p>
+        <p>{project.preview}</p>
         {project.customizable && (
           <div className="project-custom-note">
             <Sparkles size={15} aria-hidden="true" />

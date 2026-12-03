@@ -101,3 +101,7 @@
 main > .section, main > .contact-section { padding-top: clamp(7rem, 12vw, 11rem); }
 .contact-section .contact-panel h1 { margin-block: .35em; letter-spacing: -.055em; }
 .hero.shell .hero-visual .hero-car > .hero-car__status { color: #39482c; text-shadow: none; }
+
+.service-tile h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.research-section .research-summary { max-width: 64ch; margin-block: 1rem 2rem; }
+.contact-card-text strong { white-space: normal; }

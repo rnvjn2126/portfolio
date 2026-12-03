@@ -109,7 +109,7 @@ export default function Projects() {
                 <div className="projects-wip-info">
                   <span className="projects-wip-status"><Clock3 size={13} aria-hidden="true" /> IN DEVELOPMENT / {project.year}</span>
                   <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <p>{project.preview}</p>
                   <span className="projects-wip-tags">{project.tags.slice(0, 4).join('  ·  ')}</span>
                   <span className="projects-wip-link">Explore progress </span>
                 </div>

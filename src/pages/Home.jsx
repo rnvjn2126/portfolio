@@ -3,6 +3,7 @@ import { Instagram, Mail, Sparkles } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { projects } from '../data/projects'
 import { site } from '../data/site'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
@@ -245,6 +246,7 @@ function About() {
 }
 
 export function Research() {
+  const { paper } = projects.find(project => project.slug === 'Career AI Pro')
   return (
     <section className="section shell research-section" id="research">
       <Reveal>
@@ -262,15 +264,16 @@ export function Research() {
         </div>
 
         <h1 className="section-heading research-main-heading">
-          <Link className="research-heading-link" to="/projects/Career AI Pro">
-            Research & Publications 
-          </Link>
+          How can AI help someone tailor a resume to a job?
         </h1>
+        <p className="body-copy research-summary">
+          I explored how resume screening tools assess the fit between a resume and a job description.
+          The Career AI Pro manuscript looks at how that comparison can guide what an applicant revises next.
+        </p>
 
-        <Link
+        <a
           className="research-publication research-publication--link"
-          to="/projects/Career AI Pro"
-          aria-label="Explore the Career AI Pro research paper and project details"
+          href={paper.url}
         >
           <div className="research-author">
             <span className="research-author-label">AUTHORED BY</span>
@@ -278,10 +281,10 @@ export function Research() {
             <span className="research-project-caption">Career AI Pro · Related research manuscript</span>
           </div>
           <span className="research-manuscript-link">
-            <span>Explore research paper</span>
+            <span>Read manuscript (PDF)</span>
 
           </span>
-        </Link>
+        </a>
       </Reveal>
     </section>
   )
@@ -313,7 +316,7 @@ function Services() {
           <Reveal key={service.number}>
             <article className="service-row service-tile">
               <span className="service-number">{service.number}</span>
-              <h3>{service.title}</h3>
+              <h3><Link to={'/projects/' + service.projectSlug}>{service.title}</Link></h3>
               <p>{service.description}</p>
             </article>
           </Reveal>
@@ -350,7 +353,7 @@ export function Contact() {
 
           <div className="contact-links">
             {/* Email card */}
-            <EmailTrigger className="contact-card email-card" aria-label={'Contact me by email: ' + site.email}>
+            <EmailTrigger className="contact-card email-card" aria-label={'Discuss a website or software project by email: ' + site.email}>
               <span className="contact-card-hover-art" aria-hidden="true">
                 <Mail size={115} />
               </span>
@@ -360,7 +363,7 @@ export function Contact() {
               </span>
 
               <span className="contact-card-text">
-                <strong>Email</strong>
+                <strong>Discuss a website or software project</strong>
                 <span>{site.email}</span>
               </span>
 
@@ -384,7 +387,7 @@ export function Contact() {
                 </span>
 
                 <span className="contact-card-text">
-                  <strong>Instagram</strong>
+                  <strong>Find me on Instagram</strong>
                   <span>@thebusinessdevs</span>
                 </span>
 
