@@ -316,7 +316,7 @@ function Services() {
           <Reveal key={service.number}>
             <article className="service-row service-tile">
               <span className="service-number">{service.number}</span>
-              <h3><Link to={'/projects/' + service.projectSlug}>{service.title}</Link></h3>
+              <h3>{service.title}</h3>
               <p>{service.description}</p>
             </article>
           </Reveal>
