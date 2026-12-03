@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react'
+import { Check, Copy, Mail, X } from 'lucide-react'
 import { site } from '../data/site'
 
 const EmailContext = createContext(null)
@@ -113,7 +113,6 @@ export function EmailContactProvider({ children }) {
               <button className="email-choice-open" type="button" onClick={openEmailApp}>
                 <Mail size={18} aria-hidden="true" />
                 <span>Open email app</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
               </button>
             </div>
             <p className="email-choice-feedback" role="status" aria-live="polite">

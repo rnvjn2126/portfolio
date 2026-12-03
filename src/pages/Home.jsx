@@ -1,24 +1,19 @@
-
-import { MoveUpRight, Sparkles, FileText, Instagram, Mail, Code2, Palette, Boxes, BrainCircuit, Server, ChartNoAxesCombined, Workflow, Lightbulb } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '../data/site'
-import { projects } from '../data/projects'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
-import ProjectCard from '../components/ProjectCard'
 import HeroCar3D from '../components/HeroCar3D'
 import { EmailTrigger } from '../components/EmailContact'
-import ProgressiveImage from '../components/ProgressiveImage'
-import { Stagger, StaggerItem, SpotlightCard, TiltCard } from '../components/MotionPrimitives'
 
 
 
 
 
-function Hero() {
+export default function Home() {
   const ref = useRef(null)
   const reduceMotion = useReducedMotion()
 
@@ -70,8 +65,8 @@ function Hero() {
         >
           <Button to="/projects">Explore my work</Button>
 
-          <Link className="text-link" to="/#contact">
-            Contact <MoveUpRight size={16} />
+          <Link className="text-link" to="/contact">
+            Contact
           </Link>
         </motion.div>
       </motion.div>
@@ -82,7 +77,7 @@ function Hero() {
         <div className="hero-visual__footer"><span>FORMULA 1 / EXPLODED VIEW</span><span>HOVER OR FOCUS TO EXPLORE</span></div>
       </div>
       <div className="hero-bottom">
-        <span>SCROLL TO EXPLORE </span>
+        <span>PORTFOLIO</span>
         <span>{site.location}</span>
       </div>
 
@@ -190,7 +185,7 @@ function CoffeeHeartArt() {
   )
 }
 
-function About() {
+export function About() {
   return (
     <section className="section shell about-section" id="about">
       <Reveal>
@@ -203,11 +198,11 @@ function About() {
       <div className="about-grid">
         <Reveal>
           <div className="about-heading-art">
-            <h2 className="section-heading">
+            <h1 className="section-heading">
               Curiosity meets
               <br />
               <span className="muted">craft.</span>
-            </h2>
+            </h1>
             <div className="about-principles">
               <span>MY APPROACH</span>
               <div><b>01</b><strong>Understand the real problem</strong></div>
@@ -227,8 +222,8 @@ function About() {
               My work moves between web development, interface design and practical AI experiments. I enjoy taking an idea from its first rough sketch to something people can actually use, always keeping clarity and reliability in focus.
             </p>
 
-            <Link className="text-link" to="/#contact">
-              More about me 
+            <Link className="text-link" to="/contact">
+              Get in touch
             </Link>
             <div className="about-coffee-wrap"><CoffeeHeartArt /></div>
           </div>
@@ -249,76 +244,7 @@ function About() {
   )
 }
 
-function HomeProjectCard({ project, index }) {
-  return (
-    <Link className="home-project-card" to={'/projects/' + project.slug} aria-label={'Explore ' + project.title + ' project details'}>
-      <div className="home-project-visual">
-        <ProgressiveImage src={project.cover} fallbackSrc={project.fallbackCover}
-          alt={project.coverAlt || project.title + ' preview'} />
-        <span className="home-project-number">{String(index + 1).padStart(2, '0')}</span>
-      </div>
-      <div className="home-project-copy">
-        <span className="home-project-category">{project.category}</span>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        {project.customizable && <span className="home-project-special">Built to your specifications</span>}
-        {project.paper && <span className="home-project-special">Related research paper</span>}
-        <span className="home-project-action">Explore project </span>
-      </div>
-    </Link>
-  )
-}
-
-function Work() {
-  const completed = projects.filter(project => project.status !== 'work-in-progress' && project.status !== 'demo')
-  const inProgress = projects.filter(project => project.status === 'work-in-progress')
-  return (
-    <section className="section shell work-section" id="work">
-      <div className="section-kicker"><span>02 / SELECTED WORK</span><span className="line" /></div>
-      <div className="section-title-row">
-        <Reveal><h2 className="section-heading">A few things<br /><span className="muted">I've made.</span></h2></Reveal>
-        <Reveal><p className="body-copy">Business websites, AI tools and software for real workflows. A closer look at the work behind the ideas.</p></Reveal>
-      </div>
-
-      <Stagger className="project-grid work-featured-grid work-four-grid home-compact-projects" stagger={0.1}>
-        {completed.map((project, index) => (
-          <StaggerItem key={project.slug}><HomeProjectCard project={project} index={index} /></StaggerItem>
-        ))}
-      </Stagger>
-
-      {inProgress.length > 0 && (
-        <section className="home-wip" aria-labelledby="home-wip-heading">
-          <div className="home-wip-heading">
-            <div><span className="home-wip-kicker">CURRENTLY BUILDING</span><h3 id="home-wip-heading">Work in progress.</h3></div>
-            <Link className="home-wip-all" to="/projects">See all projects </Link>
-          </div>
-          <div className="home-wip-list">
-            {inProgress.map(project => (
-              <Link className="home-wip-entry" key={project.slug} to={'/projects/' + project.slug}>
-                <span className="home-wip-thumb">
-                  <ProgressiveImage src={project.cover} fallbackSrc={project.fallbackCover}
-                    alt="" />
-                </span>
-                <span className="home-wip-info">
-                  <span className="home-wip-status">IN DEVELOPMENT</span>
-                  <strong>{project.title}</strong>
-                  <span>{project.description}</span>
-                </span>
-                
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="center-action work-cta-stack">
-        <Button to="/projects" variant="secondary" magnetic={false}>Explore all projects</Button>
-      </div>
-    </section>
-  )
-}
-
-function Research() {
+export function Research() {
   return (
     <section className="section shell research-section" id="research">
       <Reveal>
@@ -335,11 +261,11 @@ function Research() {
           </span>
         </div>
 
-        <h2 className="section-heading research-main-heading">
+        <h1 className="section-heading research-main-heading">
           <Link className="research-heading-link" to="/projects/Career AI Pro">
             Research & Publications 
           </Link>
-        </h2>
+        </h1>
 
         <Link
           className="research-publication research-publication--link"
@@ -361,8 +287,7 @@ function Research() {
   )
 }
 
-function Services() {
-  const icons = [Code2, Palette, Boxes, BrainCircuit, Server, ChartNoAxesCombined, Workflow, Lightbulb]
+export function Services() {
   return (
     <section className="section shell services-section" id="services">
       <div className="section-kicker">
@@ -371,11 +296,11 @@ function Services() {
       </div>
 
       <div className="section-title-row">
-        <h2 className="section-heading">
+        <h1 className="section-heading">
           Good work starts
           <br />
           <span className="muted">with a good plan.</span>
-        </h2>
+        </h1>
 
         <p className="body-copy">
           From a responsive website to an ERP built around your business,
@@ -384,22 +309,21 @@ function Services() {
       </div>
 
       <div className="service-list service-compact-grid">
-        {site.services.map((service, index) => { const ServiceIcon = icons[index] || Sparkles; return (
+        {site.services.map(service => (
           <Reveal key={service.number}>
             <article className="service-row service-tile">
               <span className="service-number">{service.number}</span>
-              <ServiceIcon className="service-arrow" size={17} aria-hidden="true" />
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </article>
           </Reveal>
-        ) })}
+        ))}
       </div>
     </section>
   )
 }
 
-function Contact() {
+export function Contact() {
   const instagram = site.socials.find(
     social => social.label === 'Instagram'
   )
@@ -414,75 +338,26 @@ function Contact() {
             <Sparkles size={14} /> GET IN TOUCH
           </span>
 
-          <h2>
+          <h1>
             Let's connect
             <br />
             <span className="gradient-text">with each other.</span>
-          </h2>
+          </h1>
 
           <p>
             You can reach me through email or connect with me on Instagram.
           </p>
 
           <div className="contact-links">
-            {/* Email card */}
-            <EmailTrigger className="contact-card email-card" aria-label={'Contact me by email: ' + site.email}>
-              <span className="contact-card-hover-art" aria-hidden="true">
-                <Mail size={115} />
-              </span>
-
-              <span className="contact-card-icon">
-                <Mail size={25} />
-              </span>
-
-              <span className="contact-card-text">
-                <strong>Email</strong>
-                <span>{site.email}</span>
-              </span>
-
-              
+            <EmailTrigger className="text-link email-card" aria-label={'Contact me by email: ' + site.email}>
+              {site.email}
             </EmailTrigger>
-
-            {/* Instagram card */}
-            {instagram && (
-              <a
-                className="contact-card instagram-card"
-                href={instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="contact-card-hover-art" aria-hidden="true">
-                  <Instagram size={115} />
-                </span>
-
-                <span className="contact-card-icon">
-                  <Instagram size={25} />
-                </span>
-
-                <span className="contact-card-text">
-                  <strong>Instagram</strong>
-                  <span>@thebusinessdevs</span>
-                </span>
-
-                
-              </a>
-            )}
+            {instagram && <a className="text-link" href={instagram.href} target="_blank" rel="noopener noreferrer">
+              Instagram · @thebusinessdevs
+            </a>}
           </div>
         </div>
       </Reveal>
     </section>
-  )
-}
-
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Work />
-      <Research />
-      <Services />
-      <Contact />
-    </>
   )
 }

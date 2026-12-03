@@ -1,0 +1,105 @@
+:root { --editorial-rule: rgba(62,77,35,.22); }
+/* Remove decorative containers without removing functional controls. */
+.hero .hero-feature, .hero .hero-visual, .about-section .about-copy,
+.about-section .about-heading-art, .about-section .about-principles,
+.about-section .skills-strip, .research-section, .research-section .research-publication,
+.contact-section .contact-panel, .contact-section .contact-card,
+.work-section .home-wip, .work-section .home-wip-entry,
+.projects-page .projects-intro-aside, .projects-page .projects-wip,
+.projects-page .projects-demos, .projects-page .projects-wip-card,
+.detail-page .detail-sidebar, .detail-page .detail-capability,
+.detail-page .research-paper-card, .detail-page .erp-custom-banner,
+.detail-page .detail-gallery-item, .services-section .service-row.service-tile {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+.hero .hero-feature::before, .hero .hero-feature::after,
+.hero .hero-visual::before, .hero .hero-visual::after,
+.about-section .about-copy::before, .about-section .about-copy::after,
+.contact-panel::before, .contact-panel::after, .contact-orb,
+.contact-card-hover-art, .service-tile::before, .service-tile::after { display: none !important; }
+/* Do not change dimensions or interaction of the hero car canvas. */
+.about-section .about-copy { padding: 0 !important; }
+.about-section .about-principles { padding: 20px 0 0 !important; }
+.about-section .about-principles > div { border: 0 !important; border-bottom: 1px solid var(--editorial-rule) !important; border-radius: 0 !important; background: none !important; padding: 14px 0 !important; }
+.about-section .skills-strip { margin-top: clamp(32px,6vw,75px); padding: 24px 0 !important; border-block: 1px solid var(--editorial-rule) !important; }
+.about-section .skills-strip > div { display: flex !important; flex-wrap: wrap; gap: 12px 26px !important; }
+.about-section .skills-strip > div > span, .detail-page .detail-tags .tag, .project-grid--listing .tag-row .tag { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 3px 0 !important; font-size: 13px !important; }
+/* Editorial feature rows: wide imagery, generous type, alternating composition. */
+.work-section .home-compact-projects, .projects-page .project-grid--listing { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 0 !important; }
+.work-section .home-compact-projects > *, .projects-page .project-grid--listing > * { height: auto !important; min-width: 0; }
+.work-section .home-compact-projects .home-project-card, .projects-page .project-grid--listing .project-card {
+  display: grid !important; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) !important;
+  align-items: center !important; gap: clamp(24px,5vw,80px) !important;
+  padding: clamp(28px,5vw,68px) 0 !important; min-height: 0 !important; height: auto !important;
+  border: 0 !important; border-top: 1px solid var(--editorial-rule) !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; overflow: visible !important;
+  transform: none !important;
+}
+.work-section .home-compact-projects .home-project-card::before, .work-section .home-compact-projects .home-project-card::after,
+.projects-page .project-grid--listing .project-card::before, .projects-page .project-grid--listing .project-card::after { display: none !important; }
+.work-section .home-compact-projects > :nth-child(even) .home-project-card,
+.projects-page .project-grid--listing > :nth-child(even) .project-card,
+.projects-page .project-grid--listing > .project-card:nth-child(even) { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr) !important; }
+.work-section .home-compact-projects > :nth-child(even) .home-project-visual,
+.projects-page .project-grid--listing > :nth-child(even) .project-image-wrap,
+.projects-page .project-grid--listing > .project-card:nth-child(even) .project-image-wrap { grid-column: 2; grid-row: 1; }
+.work-section .home-compact-projects > :nth-child(even) .home-project-copy,
+.projects-page .project-grid--listing > :nth-child(even) .project-card-body,
+.projects-page .project-grid--listing > .project-card:nth-child(even) .project-card-body { grid-column: 1; grid-row: 1; }
+.work-section .home-project-visual, .projects-page .project-grid--listing .project-image-wrap {
+  width: 100% !important; min-height: 0 !important; height: auto !important; aspect-ratio: 16/10 !important;
+  border: 0 !important; border-radius: 8px !important; box-shadow: none !important; overflow: hidden !important;
+}
+.work-section .home-project-visual img, .projects-page .project-grid--listing .project-image-wrap img {
+  display: block; width: 100% !important; height: 100% !important; min-height: 0 !important;
+  object-fit: contain !important; object-position: center !important; transform: none !important;
+}
+.projects-page .project-grid--listing .project-image-wrap:has(img[src*="demo-preview"]) { aspect-ratio: 2/1 !important; }
+.work-section .home-compact-projects .home-project-copy, .projects-page .project-grid--listing .project-card-body { padding: 0 !important; min-width: 0; align-self: center !important; }
+.work-section .home-project-copy h3, .projects-page .project-grid--listing .project-title-link h3 { font-size: clamp(28px,3.7vw,48px) !important; line-height: 1.1 !important; margin: 14px 0 !important; letter-spacing: -.045em; }
+.work-section .home-project-copy p, .projects-page .project-grid--listing .project-card-body > p { display: block !important; overflow: visible !important; -webkit-line-clamp: unset !important; font-size: clamp(14px,1.3vw,17px) !important; line-height: 1.7 !important; }
+.work-section .home-project-copy .home-project-action { margin-top: 24px !important; text-decoration: underline; text-underline-offset: 5px; }
+.projects-page .project-grid--listing .project-actions { display: flex !important; flex-wrap: wrap; align-items: center !important; justify-content: flex-start !important; gap: 10px 20px !important; margin: 24px 0 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; }
+.projects-page .project-grid--listing .project-actions-primary, .projects-page .project-grid--listing .project-actions-secondary { display: flex !important; flex-wrap: wrap; gap: 12px !important; height: auto !important; }
+.projects-page .project-grid--listing .project-live-button, .projects-page .project-grid--listing .project-source-button, .projects-page .project-grid--listing .project-details-button { width: auto !important; min-height: 44px !important; height: auto !important; white-space: normal !important; }
+.projects-page .project-grid--listing .project-source-button, .projects-page .project-grid--listing .project-details-button { background: none !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; text-decoration: underline; text-underline-offset: 5px; }
+.projects-page .project-grid--listing .project-action-blank, .projects-page .project-grid--listing .project-source-blank { display: none !important; }
+/* Unboxed service index and journal rows. */
+.services-section .service-compact-grid { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 0 !important; }
+.services-section .service-row.service-tile { display: grid !important; grid-template-columns: 46px minmax(0, .85fr) minmax(0,1.15fr) !important; align-items: baseline; gap: 20px !important; height: auto !important; padding: 23px 0 !important; border-top: 1px solid var(--editorial-rule) !important; transform: none !important; }
+.services-section .service-tile .service-number { grid-area: 1/1; }
+.services-section .service-tile h3 { grid-area: 1/2; margin: 0 !important; font-size: clamp(20px,2.3vw,30px) !important; }
+.services-section .service-tile p { grid-area: 1/3; font-size: 14px !important; }
+.services-section .service-tile .service-arrow { display: none !important; }
+.work-section .home-wip, .projects-page .projects-wip, .projects-page .projects-demos { padding-inline: 0 !important; }
+.work-section .home-wip-entry, .projects-page .projects-wip-card { border-top: 1px solid var(--editorial-rule) !important; padding: 22px 0 !important; transform: none !important; }
+.research-section .research-publication { border-block: 1px solid var(--editorial-rule) !important; padding-inline: 0 !important; }
+.contact-section .contact-panel { padding: clamp(36px,7vw,88px) 0 !important; text-align: left !important; border-top: 1px solid var(--editorial-rule) !important; }
+.contact-section .contact-panel h1 { font-size: clamp(44px,7.5vw,105px) !important; line-height: .99 !important; }
+.contact-section .contact-links { max-width: 100% !important; margin-inline: 0 !important; }
+.contact-section .contact-card { border-bottom: 1px solid var(--editorial-rule) !important; padding: 20px 0 !important; transform: none !important; }
+.detail-page .detail-sidebar, .detail-page .detail-capability, .detail-page .research-paper-card, .detail-page .erp-custom-banner { border-top: 1px solid var(--editorial-rule) !important; padding: 24px 0 !important; }
+.detail-page .detail-capabilities-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 0 36px !important; }
+.detail-page .detail-gallery-item { padding: 0 !important; }
+/* Keep mobile reading order image then text, and preserve keyboard focus. */
+@media (max-width: 760px) {
+  .work-section .home-compact-projects .home-project-card, .work-section .home-compact-projects > :nth-child(even) .home-project-card,
+  .projects-page .project-grid--listing .project-card, .projects-page .project-grid--listing > :nth-child(even) .project-card, .projects-page .project-grid--listing > .project-card:nth-child(even) { grid-template-columns: minmax(0,1fr) !important; gap: 22px !important; padding: 32px 0 !important; }
+  .work-section .home-compact-projects .home-project-visual, .work-section .home-compact-projects > :nth-child(even) .home-project-visual,
+  .projects-page .project-grid--listing .project-image-wrap, .projects-page .project-grid--listing > :nth-child(even) .project-image-wrap, .projects-page .project-grid--listing > .project-card:nth-child(even) .project-image-wrap { grid-column: 1 !important; grid-row: 1 !important; }
+  .work-section .home-compact-projects .home-project-copy, .work-section .home-compact-projects > :nth-child(even) .home-project-copy,
+  .projects-page .project-grid--listing .project-card-body, .projects-page .project-grid--listing > :nth-child(even) .project-card-body, .projects-page .project-grid--listing > .project-card:nth-child(even) .project-card-body { grid-column: 1 !important; grid-row: 2 !important; }
+  .services-section .service-row.service-tile { grid-template-columns: 30px minmax(0,1fr) !important; gap: 10px 14px !important; }
+  .services-section .service-tile p { grid-area: 2/2; }
+  .detail-page .detail-capabilities-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .home-project-card, .project-card, .service-tile, .home-wip-entry, .projects-wip-card, .contact-card { transition: none !important; } }
+
+.hero .hero-visual__heading, .hero .hero-visual__footer,
+.hero .hero-visual__heading span, .hero .hero-visual__footer span { color: #39482c !important; }
+main > .section, main > .contact-section { padding-top: clamp(7rem, 12vw, 11rem); }
+.contact-section .contact-panel h1 { margin-block: .35em; letter-spacing: -.055em; }
+.contact-section .contact-links { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+.contact-section .contact-links .text-link { color: inherit; background: transparent; border: 0; font: inherit; padding: .75rem 0; text-decoration: underline; text-underline-offset: .3em; }
+.hero.shell .hero-visual .hero-car > .hero-car__status { color: #39482c; text-shadow: none; }

@@ -17,7 +17,7 @@ try {
       assert((await page.locator('meta[name="viewport"]').getAttribute('content')).includes('viewport-fit=cover'),
         'The portfolio should honor device safe-area insets')
 
-      await page.locator('#services .service-tile').first().waitFor({ state: 'visible' })
+      await page.locator('.hero-intro').waitFor()
       // Regression: reduced-motion visits do not start hidden hero transitions,
       // and the contact CTA remains a HashRouter link to the contact section.
       const heroMotion = await page.locator('.hero-intro').evaluate(el => ({
@@ -27,7 +27,7 @@ try {
       assert(heroMotion.opacity === 1 && heroMotion.activeAnimations === 0,
         'Reduced-motion hero text must be immediately readable without an active reveal animation')
       const contactHref = await page.locator('.hero-actions .text-link').getAttribute('href')
-      assert(contactHref?.includes('#/#contact'),
+      assert(contactHref?.includes('#/contact'),
         'Hero contact action must use HashRouter navigation to the contact section')
       if (viewport.width > 760) {
         await page.locator('.nav-links').hover()
@@ -36,98 +36,21 @@ try {
         )
         assert(navAnimation === 'none', 'Navigation hover animations must be interruptible')
       }
-      // Accessibility: reduced-motion visitors do not get cursor trails.
-      assert(await page.locator('.cursor-brush-trail').count() === 1,
-        'Brush canvas is not mounted on a public page')
-      assert(!(await page.locator('.cursor-brush-trail').isVisible()),
-        'Brush trail should be hidden when reduced motion is preferred')
-      const services = await page.locator('#services .service-tile').count()
-      assert(services === 8, 'Expected eight service cards, saw ' + services)
-      const corners = await page.locator('.service-tile').first().evaluate(element => ({
-        radius: getComputedStyle(element).borderTopLeftRadius,
-        supported: CSS.supports('corner-shape', 'squircle'),
-        shape: getComputedStyle(element).getPropertyValue('corner-shape'),
-      }))
-      assert(corners.radius !== '0px', 'Fallback rounded corners should remain')
-      if (corners.supported) assert(corners.shape.trim().includes('squircle'),
-        'Supporting browsers should draw continuous squircle corners')
-      assert((await page.locator('.service-tile h3').first().evaluate(
-        element => getComputedStyle(element).textWrap)) === 'balance',
-        'Card headlines should balance onto natural lines')
-      assert((await page.locator('.service-number').first().evaluate(
-        element => getComputedStyle(element).fontVariantNumeric)).includes('tabular-nums'),
-        'Section counters should use tabular numerals')
-      const serviceGrid = await page.locator('.service-compact-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
-      assert(serviceGrid === (viewport.width < 530 ? 1 : 4),
-        'Unexpected service grid at ' + viewport.width + 'px: ' + serviceGrid)
-      // Each desktop two-card pair is one continuous gradient. A second
-      // card uses the right HALF of exactly the same background canvas.
-      const serviceStyles = await page.locator('#services .service-tile').evaluateAll(elements =>
-        elements.map(element => {
-          const style = getComputedStyle(element)
-          return { image: style.backgroundImage, size: style.backgroundSize, position: style.backgroundPosition }
-        })
-      )
-      assert(serviceStyles.length === 8, 'Expected eight service card gradients')
-      const sameImage = (a,b) => serviceStyles[a].image === serviceStyles[b].image
-      const hasStart = i => serviceStyles[i].position.startsWith('0%') || serviceStyles[i].position.startsWith('left')
-      const hasEnd = i => serviceStyles[i].position.startsWith('100%') || serviceStyles[i].position.startsWith('right')
-      assert(sameImage(0,1) && sameImage(2,3) &&
-        sameImage(4,5) && sameImage(6,7) &&
-        !sameImage(0,2) && sameImage(0,4) && sameImage(2,6),
-        'Pairs of service cards are not sharing the intended continuous gradients')
-      if (viewport.width >= 531) {
-        assert([0,2,4,6].every(hasStart) && [1,3,5,7].every(hasEnd) &&
-          serviceStyles.every(item => item.size.includes('200%')),
-          'Each service pair must display opposite halves of a continuous gradient')
-      } else {
-        assert(serviceStyles.every(item => item.size === '100% 100%'),
-          'Single-column service cards should show complete gradients')
+      assert(await page.locator('.cursor-brush-trail').count() === 0, 'Cursor trail mounted')
+      assert(await page.locator('.hero-car canvas').count() === 1, 'Original car missing')
+      for (const route of ['about', 'research', 'services', 'contact']) {
+        await page.goto(root + '#/#' + route)
+        await page.waitForURL(root + '#/' + route)
+        await page.locator('main h1').waitFor()
+        assert(await page.locator('.nav-links [aria-current="page"]').innerText() ===
+          route[0].toUpperCase() + route.slice(1), 'Active navigation mismatch')
+        if (route === 'about') assert(await page.locator('.coffee-art svg').count() === 1, 'Coffee art missing')
+        if (route === 'services') {
+          assert(await page.locator('.service-tile').count() === 8, 'Service listing incomplete')
+          assert(await page.locator('.service-compact-grid').evaluate(el =>
+            getComputedStyle(el).gridTemplateColumns.split(' ').length === 1), 'Services must form a single list')
+        }
       }
-
-      // The site's existing hero animations and assets must remain intact.
-      assert(await page.locator('.hero-car canvas').count() === 1, 'Original 3D car is missing')
-      assert(await page.locator('.coffee-art svg').count() === 1, 'Original coffee art is missing')
-
-      // Three finished projects in a two-column grid, with no fourth placeholder.
-      const cards = page.locator('#work .work-four-grid > *')
-      assert(await cards.count() === 3, 'Homepage should have exactly three project grid items')
-      assert(await page.locator('#work .home-project-visual .progressive-image').count() === 3,
-        'All three homepage project images should use the stable delayed-skeleton component')
-      assert(await page.locator('#work .work-four-grid .home-project-card').count() === 3,
-        'Homepage should show exactly three compact project cards')
-      assert(await page.locator('#work .work-future-card').count() === 0,
-        'The fourth position must remain completely blank')
-      const names = await page.locator('#work .work-four-grid .home-project-copy h3').allInnerTexts()
-      assert(names.join(' | ') === 'AJ Overseas | Career AI Pro | ERP Software Demo',
-        'Unexpected homepage featured projects: ' + names.join(' | '))
-      const wipPreview = page.locator('#work .home-wip-entry')
-      assert(await wipPreview.count() === 1, 'Homepage needs one small Work in Progress preview')
-      assert((await wipPreview.innerText()).includes('Steel Trading Quotes'),
-        'Homepage WIP preview does not show the current B2B project')
-      const cardHeights = await page.locator('#work .home-project-card').evaluateAll(
-        elements => elements.map(element => element.getBoundingClientRect().height)
-      )
-      assert(cardHeights.every(height => height <= 350),
-        'Homepage cards have not been reduced in height: ' + cardHeights.join(', '))
-      const arrows = await page.locator('#services .service-arrow.lucide-arrow-up-right').count()
-      assert(arrows === 0, 'Decorative service arrows were not replaced with meaningful icons')
-
-      const rectangles = await Promise.all([0,1,2].map(index => cards.nth(index).boundingBox()))
-      assert(rectangles.every(Boolean), 'A homepage project has no layout box')
-      const same = (a,b) => Math.abs(a-b) < 6
-      if (viewport.width >= 761) {
-        assert(same(rectangles[0].y,rectangles[1].y) &&
-               same(rectangles[0].x,rectangles[2].x) &&
-               rectangles[2].y > rectangles[0].y,
-          'Homepage projects should occupy top left, top right, and bottom left')
-      } else {
-        assert(rectangles[0].y < rectangles[1].y &&
-               rectangles[1].y < rectangles[2].y,
-          'Homepage project cards do not stack correctly on mobile')
-      }
-
-
       await page.locator('#contact .email-card').click()
       await page.locator('[role="dialog"][data-email-dialog]').waitFor({ state: 'visible' })
       assert(await page.getByRole('button', { name: 'Copy email address' }).isVisible(), 'Copy email choice missing')
@@ -140,55 +63,22 @@ try {
       await page.keyboard.press('Escape')
 
       await page.goto(root + '#/projects', { waitUntil: 'domcontentloaded' })
-      await page.locator('.project-grid--listing .project-card').first().waitFor({ state: 'visible' })
-      const mainCount = await page.locator('.project-grid--listing .project-card').count()
+      await page.locator('.projects-page > .project-grid--listing .project-card').first().waitFor({ state: 'visible' })
+      const mainCount = await page.locator('.projects-page > .project-grid--listing .project-card').count()
       const wipCount = await page.locator('.projects-wip-card').count()
       assert(mainCount === 3, 'Expected three core projects, saw ' + mainCount)
 
       assert(wipCount === 1, 'Expected one B2B Work in Progress project, saw ' + wipCount)
-      // Every listing card must put its primary and secondary actions in
-      // identical positions despite varying descriptions, research or notes.
-      const listingActionLayout = await page.locator('.project-grid--listing .project-card').evaluateAll(cards => (
-        cards.map(card => {
-          const cardBounds = card.getBoundingClientRect()
-          const primary = card.querySelector('.project-actions-primary')
-          const secondary = card.querySelector('.project-actions-secondary')
-          const details = card.querySelector('.project-details-button')
-          const action = primary?.querySelector('a,button')
-          const rect = element => element?.getBoundingClientRect()
-          return {
-            title: card.querySelector('.project-title-link h3')?.textContent?.trim(),
-            cardBottom: cardBounds.bottom,
-            primaryTop: rect(primary)?.top,
-            secondaryTop: rect(secondary)?.top,
-            detailsBottom: rect(details)?.bottom,
-            detailsHeight: rect(details)?.height,
-            primaryHeight: rect(action)?.height,
-            hasPrimaryAction: Boolean(action),
-            hasSource: Boolean(card.querySelector('.project-source-button'))
-          }
-        })
-      ))
-      assert(listingActionLayout.every(item =>
-        item.hasPrimaryAction && Math.abs(item.primaryHeight - 47) < 2 &&
-        Math.abs(item.detailsHeight - 47) < 2
-      ), 'Project action button heights or primary links are inconsistent: ' +
-        JSON.stringify(listingActionLayout))
-      const alignment = (items, property) =>
-        Math.max(...items.map(item => item[property])) -
-        Math.min(...items.map(item => item[property]))
-      if (viewport.width >= 1120) {
-        assert(alignment(listingActionLayout, 'primaryTop') < 3 &&
-               alignment(listingActionLayout, 'secondaryTop') < 3,
-          'Desktop listing action rows do not line up: ' + JSON.stringify(listingActionLayout))
+      const rows = page.locator('.projects-page > .project-grid--listing .project-card')
+      for (let i = 0; i < mainCount; i++) {
+        const image = await rows.nth(i).locator('.project-image-wrap').boundingBox()
+        const copy = await rows.nth(i).locator('.project-card-body').boundingBox()
+        assert(viewport.width <= 760 ? image.y + image.height <= copy.y + 1 :
+          (i % 2 === 0 ? image.x < copy.x : image.x > copy.x), 'Incorrect editorial project order')
+        assert(await rows.nth(i).locator('.project-source-button').count() === (i === 1 ? 1 : 0),
+          'Unexpected source link')
       }
-      assert(alignment(listingActionLayout.map(item => ({
-        bottomGap: item.cardBottom - item.detailsBottom
-      })), 'bottomGap') < 3,
-        'Project details buttons have inconsistent distance from card bottoms')
-      assert(listingActionLayout[1].hasSource && !listingActionLayout[0].hasSource &&
-             !listingActionLayout[2].hasSource,
-        'Project source links must retain their individual permissions')
+      assert(await page.locator('#demos .project-card').count() === 2, 'Demo listings missing')
       await page.locator('.project-grid--listing .project-consult-button').click()
       await page.locator('[role="dialog"][data-email-dialog]').waitFor({ state: 'visible' })
       await page.keyboard.press('Escape')
@@ -198,33 +88,14 @@ try {
       assert(await page.getByRole('button', { name: 'All', exact: true }).getAttribute('aria-pressed') === 'true',
         'Project filter should communicate the selected category')
       await page.getByRole('button', { name: 'Work in progress', exact: true }).click()
-      assert(await page.locator('.project-grid--listing .project-card').count() === 0, 'WIP filter still shows core projects')
+      assert(await page.locator('.projects-page > .project-grid--listing .project-card').count() === 0, 'WIP filter still shows core projects')
       assert(await page.locator('.projects-wip-card').count() === 1, 'WIP filter hides the B2B project')
       await page.getByRole('button', { name: 'All', exact: true }).click()
-      assert(await page.locator('.project-grid--listing .project-card').count() === 3, 'All filter missing core projects')
+      assert(await page.locator('.projects-page > .project-grid--listing .project-card').count() === 3, 'All filter missing core projects')
 
       await page.goto(root + '#/projects/ERP-Software-Demo', { waitUntil: 'domcontentloaded' })
       await page.locator('.erp-custom-banner').waitFor({ state: 'visible' })
-      const capabilityGradientStyles = await page.locator('.detail-capability').evaluateAll(elements =>
-        elements.map(element => {
-          const style = getComputedStyle(element)
-          return {image: style.backgroundImage, size: style.backgroundSize, position: style.backgroundPosition}
-        })
-      )
-      assert(capabilityGradientStyles.length === 4 &&
-        capabilityGradientStyles[0].image === capabilityGradientStyles[1].image &&
-        capabilityGradientStyles[2].image === capabilityGradientStyles[3].image &&
-        capabilityGradientStyles[0].image !== capabilityGradientStyles[2].image,
-        'ERP capabilities should use one continuous gradient across each pair')
-      if (viewport.width > 600) {
-        assert(capabilityGradientStyles[0].position.startsWith('0%') &&
-          capabilityGradientStyles[1].position.startsWith('100%') &&
-          capabilityGradientStyles[2].position.startsWith('0%') &&
-          capabilityGradientStyles[3].position.startsWith('100%') &&
-          capabilityGradientStyles.every(item => item.size.includes('200%')),
-          'ERP capability cards should share opposite halves of each row gradient')
-      }
-
+      assert(await page.locator('.detail-capability').count() === 4, 'ERP capabilities missing')
       const erpActions = await page.locator('.detail-bottom-actions > *').evaluateAll(actions =>
         actions.map(action => ({
           width: action.getBoundingClientRect().width,
@@ -315,8 +186,8 @@ try {
       await imageGate
       await route.continue()
     })
-    await slowPage.goto(root + '#/', { waitUntil: 'domcontentloaded' })
-    const preview = slowPage.locator('.home-project-visual').first()
+    await slowPage.goto(root + '#/projects', { waitUntil: 'domcontentloaded' })
+    const preview = slowPage.locator('.project-image-wrap').first()
     await preview.scrollIntoViewIfNeeded()
     const before = await preview.boundingBox()
     try {
@@ -326,7 +197,7 @@ try {
     }
     assert(imageIntercepted, 'Screenshot throttling route did not intercept the expected asset')
     await slowPage.waitForFunction(() => {
-      const image = document.querySelector('.home-project-visual .progressive-image')
+      const image = document.querySelector('.project-image-wrap .progressive-image')
       return Boolean(image?.complete && image.naturalWidth > 0)
     }, null, { timeout: 8000 })
     await preview.locator('.progressive-image-skeleton').waitFor({ state: 'hidden', timeout: 3000 })
@@ -338,63 +209,6 @@ try {
     await slowPage.close()
   }
 
-  // Desktop mouse interaction: verify the trail is painted, never intercepts
-  // pointer events, and disappears on its own after a fraction of a second.
-  const brushPage = await browser.newPage({
-    viewport: { width: 1280, height: 800 },
-    reducedMotion: 'no-preference',
-  })
-  try {
-    await brushPage.goto(root + '#/', { waitUntil: 'domcontentloaded' })
-    const brush = brushPage.locator('.cursor-brush-trail')
-    await brush.waitFor({ state: 'visible' })
-    const canvasStyle = await brush.evaluate(element => {
-      const style = getComputedStyle(element)
-      return { pointerEvents: style.pointerEvents, position: style.position, width: element.width }
-    })
-    assert(canvasStyle.pointerEvents === 'none' && canvasStyle.position === 'fixed' &&
-      canvasStyle.width > 0, 'Brush overlay should not block car, coffee, buttons or links')
-    await brushPage.mouse.move(360, 365)
-    await brushPage.mouse.move(440, 390, { steps: 12 })
-    await brushPage.waitForTimeout(65)
-    const painted = await brush.evaluate(canvas => {
-      const context = canvas.getContext('2d')
-      const pixels = context.getImageData(350, 350, 120, 65).data
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] > 0) return true
-      }
-      return false
-    })
-    assert(painted, 'Mouse movement should draw a short translucent olive brush line')
-    await brushPage.waitForTimeout(420)
-    const faded = await brush.evaluate(canvas => {
-      const context = canvas.getContext('2d')
-      const pixels = context.getImageData(350, 350, 120, 65).data
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] > 0) return false
-      }
-      return true
-    })
-    assert(faded, 'Mouse brush trail should fade out completely after movement stops')
-    // A left click creates a small translucent olive ring, using the same
-    // canvas without preventing the original click.
-    await brushPage.mouse.click(600, 360)
-    await brushPage.waitForTimeout(55)
-    const bubbleVisible = await brush.evaluate(canvas => {
-      const data = canvas.getContext('2d').getImageData(590, 350, 20, 20).data
-      return data.some((channel, index) => index % 4 === 3 && channel > 0)
-    })
-    assert(bubbleVisible, 'Left click should leave a tiny fading bubble')
-    await brushPage.waitForTimeout(440)
-    const bubbleGone = await brush.evaluate(canvas => {
-      const data = canvas.getContext('2d').getImageData(590, 350, 20, 20).data
-      return !data.some((channel, index) => index % 4 === 3 && channel > 0)
-    })
-    assert(bubbleGone, 'Click bubble should fade away completely')
-    console.log('PASS: cursor brush stroke is visible, fades away and never blocks interaction')
-  } finally {
-    await brushPage.close()
-  }
 } finally {
   await browser.close()
 }

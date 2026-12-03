@@ -59,26 +59,10 @@ try {
         console.error('Unwanted large hero background panel:', viewport.width, heroSurface)
         failed = true
       }
-      // The two inner cards retain their complementary cream-and-olive
-      // gradients, but the large hero wrapper has no background panel.
-      const palette = await page.locator('.hero.shell').evaluate(hero => {
-        const feature = hero.querySelector('.hero-feature')
-        const visual = hero.querySelector('.hero-visual')
-        const heading = visual?.querySelector('.hero-visual__heading')
-        return {
-          page: getComputedStyle(hero).backgroundImage,
-          feature: feature ? getComputedStyle(feature).backgroundImage : '',
-          carStage: visual ? getComputedStyle(visual).backgroundImage : '',
-          label: heading ? getComputedStyle(heading).color : '',
+      for (const surface of ['.hero-feature', '.hero-visual']) {
+        if (await page.locator(surface).evaluate(el => getComputedStyle(el).backgroundImage !== 'none')) {
+          throw new Error('Expected an unboxed hero surface: ' + surface)
         }
-      })
-      if (palette.page !== 'none' ||
-          !palette.feature.includes('linear-gradient') ||
-          !palette.carStage.includes('linear-gradient') ||
-          palette.feature === palette.carStage ||
-          palette.label !== 'rgb(255, 253, 244)') {
-        console.error('Hero inner card palette or transparent wrapper is missing:',viewport.width,palette)
-        failed = true
       }
       const selectors = {
         heading: '.hero .hero-content h1',
@@ -101,8 +85,8 @@ try {
       const show = Object.fromEntries(Object.entries(boxes).map(([key,b]) => [key, b && { x:Math.round(b.x), y:Math.round(b.y), w:Math.round(b.width), h:Math.round(b.height) }]))
       console.log('Viewport:',viewport.width+'x'+viewport.height, JSON.stringify({overlapping,tooWide,boxes:show}))
       if (overlapping.length || tooWide.length) failed = true
-      if (!await page.locator('.hero-car canvas').count() || !await page.locator('.coffee-art svg').count()) {
-        console.error('3D car or coffee animation missing')
+      if (!await page.locator('.hero-car canvas').count()) {
+        console.error('3D car missing')
         failed = true
       }
     } catch(error) {

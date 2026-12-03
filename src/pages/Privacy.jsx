@@ -63,7 +63,7 @@ export default function Privacy() {
             or introducing forms, analytics, accounts, or payments.</p>
         </section>
       </div>
-      <Link to="/#contact" className="button button-primary privacy-contact">
+      <Link to="/contact" className="button button-primary privacy-contact">
         <Mail size={17} aria-hidden="true" /> Contact
       </Link>
     </main>
